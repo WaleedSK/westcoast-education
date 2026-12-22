@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Westcoast Education Administration Dashboard.">
+
+    <title>Westcoast Education | Administration</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+   
+    <!-- Header -->
+    
+    <header>
+        <div class="container">
+
+            <h1>Westcoast Education</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="index.html#bookNow">Book Now</a></li>
+                    <li><a href="index.html#myBookings">My Bookings</a></li>
+                    <li><a href="index.html#contactTeacher">Contact Teacher</a></li>
+                    <li><a href="admin.html">Administration</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+
+   
+    <!-- Main Administration -->
+    
+
+    <main class="container">
+
+        <section class="admin-section">
+
+            <h2>Administration Dashboard</h2>
+
+            <p>
+                Manage courses, teachers, students and course assignments.
+            </p>
+
+        </section>
+
+
+       
+        <!-- 1. Manage Courses -->
+      
+
+        <section class="admin-section" id="manageCourses">
+
+            <h2>Manage Courses</h2>
+
+            <form id="courseForm">
+
+                <div class="form-group">
+                    <label for="courseTitle">Course Title</label>
+                    <input type="text" id="courseTitle"
+                           placeholder="Enter course title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseNumber">Course Number</label>
+                    <input type="text" id="courseNumber"
+                           placeholder="Enter course number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseDescription">Course Description</label>
+                    <textarea id="courseDescription" placeholder="Enter course description"
+                              required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseDuration">Course Duration</label>
+                    <input type="text" id="courseDuration"
+                           placeholder="Example: 8 weeks" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseCost">Course Cost</label>
+                    <input type="number" id="courseCost"
+                           placeholder="Enter course cost" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseSchedule">Course Schedule</label>
+                    <input type="text" id="courseSchedule" 
+                           placeholder="Example: Monday 10:00 - 12:00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="learningMethod">Learning Method</label>
+                    <select id="learningMethod" required>
+                        <option value="">Select learning method</option>
+                        <option value="Classroom">Classroom</option>
+                        <option value="Remote">Online</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="addCourseButton">Add Course</button>
+
+                <p id="courseMessage" aria-live="polite"></p>
+
+            </form>
+
+
+            <h3>Available Courses</h3>
+
+            <div id="adminCoursesContainer">
+
+                <!-- Courses will be displayed here -->
+
+            </div>
+
+        </section>
+
+
+        
+        <!--  Manage Teachers -->
+        
+
+        <section class="admin-section" id="manageTeachers">
+
+            <h2>Manage Teachers</h2>
+
+            <form id="teacherForm">
+
+                <div class="form-group">
+                    <label for="teacherName">Teacher Name</label>
+                    <input type="text" id="teacherName"
+                           placeholder="Enter teacher name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="teacherEmail">Teacher Email</label>
+                    <input type="email" id="teacherEmail"
+                        placeholder="Enter teacher email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="teacherPhone">Phone Number</label>
+                    <input type="tel" id="teacherPhone"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="teacherSpecialization">Specialization</label>
+
+                    <input type="text" id="teacherSpecialization"
+                           laceholder="Enter specialization" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="teacherExperience">Teaching Experience</label>
+
+                    <input type="text" id="teacherExperience"
+                           placeholder="Example: 5 years" required>
+                </div>
+
+                <button type="submit">Add Teacher</button>
+
+                <p id="teacherMessage" aria-live="polite"></p>
+
+            </form>
+
+
+            <h3>Teachers List</h3>
+
+            <div id="teachersContainer">
+
+                <!-- Teachers will be displayed here -->
+
+            </div>
+
+        </section>
+
+
+        
+        <!-- 3. Manage Students -->
+        
+
+        <section class="admin-section" id="manageStudents">
+
+            <h2>Manage Students</h2>
+
+
+            <!-- Statistics -->
+
+            <div class="admin-statistics">
+
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Bookings</h3>
+                    <p id="totalBookings">0</p>
+                </div>
+
+            </div>
+
+
+            <!-- Search Students -->
+
+            <div class="form-group">
+
+                <label for="searchStudent">Search Student</label>
+
+                <input type="search" id="searchStudent"
+                       placeholder="Search by student name or email">
+
+            </div>
+
+
+            <!-- Students Table -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Mobile Number</th>
+                            <th>Billing Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentsContainer">
+
+                        <!-- Students will be displayed here -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="studentMessage" aria-live="polite"></p>
+
+
+            <!-- Edit Student -->
+
+            <section id="editStudentSection">
+
+                <h3>Edit Student Information</h3>
+
+                <form id="editStudentForm">
+
+                    <input type="hidden" id="editStudentId">
+
+                    <div class="form-group">
+                        <label for="editStudentName">Student Name</label>
+
+                        <input type="text" id="editStudentName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editStudentEmail">Student Email</label>
+
+                        <input type="email" id="editStudentEmail" required>
+                    </div>
+
+                    <button type="submit">
+                        Save Changes
+                    </button>
+
+                    <button type="button" id="cancelEdit">
+                        Cancel
+                    </button>
+
+                    <p id="editMessage" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+        </section>
+
+
+        
+        <!--  Assign Teachers to Courses -->
+        
+
+        <section class="admin-section" id="assignTeachers">
+
+            <h2>Assign Teachers to Courses</h2>
+
+            <form id="assignmentForm">
+
+                <div class="form-group">
+
+                    <label for="selectTeacher">Select Teacher</label>
+
+                    <select id="selectTeacher" required>
+
+                        <option value="">Select a teacher</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="selectCourse">Select Course</label>
+
+                    <select id="selectCourse" required>
+
+                        <option value="">Select a course</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" id="assignTeacherButton">
+
+                    Assign Teacher
+
+                </button>
+
+                <p id="assignmentMessage" aria-live="polite"></p>
+
+            </form>
+
+
+            <h3>Teacher Course Assignments</h3>
+
+            <div id="assignmentsContainer">
+
+                <!-- Assignments will be displayed here -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+    <!-- Footer -->
+
+
+    <footer>
+
+        <div class="container">
+
+            <p>
+                &copy; 2026 Westcoast Education.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

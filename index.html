@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Westcoast Education - Online IT Courses and Learning Platform.">
+    <meta name="author" content="Waleed Abokhamis">
+    <title>Westcoast Education | Learn IT Skills</title>
+    <meta name="keywords" content="HTML,CSS,AI">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="app.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="main-header">
+
+        <a href="#home" class="logo">
+            Westcoast <span>Education</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#booking">Book Now</a>
+            <a href="#myBookings">My Bookings</a>
+            <a href="#account">My Account</a>
+            <a href="#studentChat">Contact Teacher</a>
+            <a href="admin.html">Administration</a>
+            
+            <button type="button" id="authButton" class ="nav-auth">Login</button>
+
+
+           
+
+        
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!--  HERO SECTION -->
+
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <h1>Build Your Future With IT Skills</h1>
+
+                <p>
+                    Develop your knowledge, learn new technologies,
+                    and prepare yourself for the digital future
+                    with Westcoast Education.
+                </p>
+
+                <a href="#courses" class="primary-button">Explore Courses </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- COURSES SECTION -->
+
+        <section class="section" id="courses">
+
+            <div class="section-heading">
+
+                <span>OUR COURSES</span>
+                <h2>Explore Our Courses</h2>
+
+                <p>
+                    Discover our available IT courses
+                    and choose the right learning path.
+                </p>
+
+            </div>
+
+            <!--
+                Courses are loaded dynamically
+                from LocalStorage using app.js
+            -->
+
+            <div class="courses-container" id="coursesContainer">
+
+                <p class="empty-message">
+                    Loading courses...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!--  BOOKING SECTION -->
+
+        <section class="section booking-section" id="booking">
+
+            <div class="section-heading">
+
+                <span>REGISTRATION</span>
+                <h2>Book Your Course</h2>
+
+                <p>
+                    Complete the form to register
+                    for your selected course.
+                </p>
+
+            </div>
+
+
+            <form id="bookingForm">
+
+                <div class="form-group">
+
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentEmail">Email Address</label>
+                    <input type="email" id="studentEmail" name="studentEmail" placeholder="Enter your email" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="mobileNumber">Mobile Number</label>
+                    <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="Enter your mobile number">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="billingAddress">Billing Address</label>
+
+                    <input type="text" id="billingAddress" name="billingAddress" placeholder="Enter your address">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="selectedCourse">Select Course</label>
+
+                    <!-- Courses loaded dynamically -->
+
+                    <select id="selectedCourse" name="selectedCourse" required>
+
+                        <option value="">Select a course</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="primary-button">Confirm Booking</button>
+
+                <p id="bookingMessage" class="message" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+        <!--  MY BOOKINGS -->
+
+        <section class="section" id="myBookings">
+
+            <div class="section-heading">
+
+                <span>MY LEARNING</span>
+                <h2>My Bookings</h2>
+
+                <p>View and manage your course bookings.</p>
+
+            </div>
+
+
+            <div id="bookingsContainer">
+
+                <p class="empty-message">No bookings available.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- USER ACCOUNT -->
+
+        <section class="section booking-section" id="account">
+
+            <div class="section-heading">
+
+                <span>USER ACCOUNT</span>
+                <h2>Create Your Account</h2>
+
+                <p>
+                    Register to become part of
+                    Westcoast Education.
+                </p>
+
+            </div>
+
+
+            <form id="registerForm">
+
+                <div class="form-group">
+
+                    <label for="registerName">Full Name</label>
+
+                    <input type="text" id="registerName" name="registerName" placeholder="Enter your name" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="registerEmail">Email Address </label>
+
+                    <input type="email" id="registerEmail" name="registerEmail" placeholder="Enter your email" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="registerPassword">Password</label>
+
+                    <input type="password" id="registerPassword" name="registerPassword" placeholder="Create a password"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <input type="password" id="confirmPassword" name="confirmPassword"
+                        placeholder="Confirm your password" required>
+
+                </div>
+
+
+                <button type="submit" class="primary-button">Create Account</button>
+
+                <p id="registerMessage" class="message" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        
+<!-- USER LOGIN -->
+
+<section id="login">
+
+    <h2>Login to Your Account</h2>
+
+    <form id="loginForm">
+
+        <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter your email"
+            required
+        >
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button type="submit">Login</button>
+
+        <p id="loginMessage"></p>
+
+    </form>
+
+</section>
+
+    <!-- LOGOUT BUTTON -->
+
+    <button
+        type="button"
+        id="logoutButton"
+        class="primary-button">
+
+        Logout
+
+    </button>
+
+</div>
+
+
+
+        <!-- STUDENT AND TEACHER CHAT -->
+
+        <section class="student-chat section" id="studentChat">
+
+            <div class="section-heading">
+
+                <span>STUDENT SUPPORT</span>
+                <h2>Contact Your Instructor</h2>
+
+                <p>
+                    Ask questions and communicate
+                    with your course instructor.
+                </p>
+
+            </div>
+
+
+            <div class="chat-layout">
+
+
+                <!-- Instructor Information -->
+
+                <div class="chat-instructor">
+
+                    <h3>Your Instructor</h3>
+
+                    <p>
+                        Contact your instructor
+                        for course-related questions.
+                    </p>
+
+                </div>
+
+
+                <!-- Chat Content -->
+
+                <div class="chat-content">
+
+                    <h3>Messages</h3>
+
+
+                    <div class="messages-container" id="messagesContainer" aria-live="polite">
+
+                        <p class="empty-chat">No messages yet.</p>
+
+                    </div>
+
+
+                    <!-- Chat Form -->
+
+                    <form id="chatForm" class="chat-form">
+
+                        <div class="form-group">
+
+                            <label for="chatMessage">Write Your Message</label>
+
+                            <textarea id="chatMessage" name="chatMessage" 
+                                      placeholder="Type your question here" required>
+                            </textarea>
+
+                        </div>
+
+
+                        <button type="submit">Send Message</button>
+                        <p id="chatMessageStatus" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="main-footer">
+
+        <p>
+            &copy; 2026 Westcoast Education.
+            All Rights Reserved.
+        </p>
+
+
+
+    </footer>
+
+
+</body>
+
+</html>
