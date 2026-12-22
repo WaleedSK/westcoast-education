@@ -75,7 +75,7 @@ The project uses browser LocalStorage to save:
 
 ## Author
 
-Waleed SK
+Waleed ِ Abokhamis
 
 ## Project Purpose
 
